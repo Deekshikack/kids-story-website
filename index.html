@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Kids Stories</title>
+
+    <!-- CSS -->
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f9f9f9;
+        }
+
+        header {
+            background-color: #ff9800;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            padding: 30px;
+            background-color: #fff3e0;
+        }
+
+        .hero img {
+            width: 300px;
+            border-radius: 15px;
+        }
+
+        .hero-text {
+            margin-left: 30px;
+        }
+
+        .hero-text h2 {
+            color: #ff5722;
+        }
+
+        .stories {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .story-card {
+            display: inline-block;
+            width: 280px;
+            margin: 15px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 15px;
+        }
+
+        .story-card img {
+            width: 100%;
+            height: 180px;
+            border-radius: 10px;
+        }
+
+        .story-card h3 {
+            color: #3f51b5;
+        }
+
+        button {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #388e3c;
+        }
+
+        /* Popup */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+        }
+
+        .popup-content {
+            background: white;
+            width: 60%;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .close {
+            float: right;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>📖 Happy Kids Stories</h1>
+    <p>Fun and moral stories for children</p>
+</header>
+
+<section class="hero">
+    <img src="https://img.freepik.com/free-vector/kids-reading-books-together_1308-133756.jpg">
+    <div class="hero-text">
+        <h2>Welcome Little Readers!</h2>
+        <p>Enjoy stories with pictures and morals.</p>
+    </div>
+</section>
+
+<section class="stories">
+    <h2>🌟 Our Stories</h2>
+
+    <div class="story-card">
+        <img src="https://img.freepik.com/free-vector/thirsty-crow-story-illustration_1308-112678.jpg">
+        <h3>The Thirsty Crow</h3>
+        <p>A clever crow finds water.</p>
+        <button onclick="showStory('crow')">Read Story</button>
+    </div>
+
+    <div class="story-card">
+        <img src="https://img.freepik.com/free-vector/tortoise-hare-race-story_1308-108865.jpg">
+        <h3>The Tortoise & Hare</h3>
+        <p>Slow and steady wins.</p>
+        <button onclick="showStory('tortoise')">Read Story</button>
+    </div>
+
+    <div class="story-card">
+        <img src="https://img.freepik.com/free-vector/lion-mouse-story-illustration_1308-108855.jpg">
+        <h3>The Lion & Mouse</h3>
+        <p>Kindness matters.</p>
+        <button onclick="showStory('lion')">Read Story</button>
+    </div>
+</section>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <span class="close" onclick="closeStory()">✖</span>
+        <h2 id="storyTitle"></h2>
+        <p id="storyText"></p>
+        <h3 id="moral"></h3>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Happy Kids Stories</p>
+</footer>
+
+<!-- JavaScript -->
+<script>
+    function showStory(type) {
+        let title = "";
+        let text = "";
+        let moral = "";
+
+        if (type === "crow") {
+            title = "The Thirsty Crow";
+            text = "A thirsty crow found a pot with little water. It dropped stones into the pot until the water rose. The crow drank happily.";
+            moral = "Moral: Intelligence solves problems.";
+        }
+        else if (type === "tortoise") {
+            title = "The Tortoise and the Hare";
+            text = "The hare ran fast but slept. The tortoise moved slowly and won the race.";
+            moral = "Moral: Slow and steady wins the race.";
+        }
+        else if (type === "lion") {
+            title = "The Lion and the Mouse";
+            text = "A mouse helped a lion by cutting a net. Kindness saved the lion.";
+            moral = "Moral: Kindness is never wasted.";
+        }
+
+        document.getElementById("storyTitle").innerText = title;
+        document.getElementById("storyText").innerText = text;
+        document.getElementById("moral").innerText = moral;
+        document.getElementById("popup").style.display = "block";
+    }
+
+    function closeStory() {
+        document.getElementById("popup").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
